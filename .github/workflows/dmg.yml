@@ -1,0 +1,33 @@
+name: Compositor AI DMG
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dmg:
+    runs-on: macos-26
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: robbietilton/Compositor
+          ref: af67fb9d5ba6d2cd16dfa6c0d30815ece7eb5f90
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CompositorAI-arm64
+          path: |
+            CompositorAI-arm64.dmg
+            SHA256.txt
+          if-no-files-found: error
+          retention-days: 14

@@ -1,1 +1,2 @@
-# CompositorAI-build
+# Compositor AI
+Unofficial Apple Silicon build of Compositor 2.3.1 with an AI sidebar. The overlay replaces files in the pinned upstream checkout. The launcher bundles a Python bridge and starts the embedded editor. Open the top-level CompositorAI.app. Codex mode needs a local Codex CLI signed into ChatGPT. The alternative is a compatible API. No credentials are needed in CI. Ad-hoc signed for personal testing, not notarized. See overlay/LICENSE for upstream licensing.
